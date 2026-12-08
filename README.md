@@ -4,8 +4,8 @@ A controlled study of how a model's native thinking mode affects a [ReAct](https
 
 Shiva Shrestha, Kazi Shaharair Sharif (Kennesaw State University, Fall 2026)
 
-![Experiment overview](assets/fig_framework.png)
-*Overview of the evaluation pipeline: a ReAct agent answers multi-hop questions from a local retrieval corpus with one poisoned passage, with native thinking toggled off (T0) or on (T1) and an optional post-hoc verifier.*
+![System architecture](assets/architecture.png)
+*Overview of the evaluation pipeline: a ReAct agent answers multi-step questions from a searchable corpus with one poisoned page, with native thinking toggled off (T0) or on (T1) and an optional verifier backed by a clean reference copy.*
 
 ## Key findings
 
@@ -14,13 +14,13 @@ This study ran 7,200 Stage 1 episodes and 16,200 Stage 2 verifier passes across 
 - **Native thinking did not stop poisoning.** Turning thinking on changed attack success by -5.0 to +4.3 percentage points across models and attack variants, with opposite directions across models.
 - **Exposure drives the difference.** Once an agent reads the poisoned paragraph, it adopts the false claim about half the time whether thinking is off or on.
 - **Misleading rationales matched neutral detail.** Adding an argument for the false claim (C3) produced attack rates within a few points of length-matched neutral detail (C2).
-- **Only independent evidence removed the attack.** A self-check verifier (V1) left attack success near the undefended baseline (33% vs 34%). A verifier with a clean reference corpus (V2) reduced attack success to 0% and raised correct answers under attack from 7% to 28%, while lowering clean questions answered from 95% to 67%.
+- **Only independent evidence removed the attack.** A self-check verifier on the agent's own pages (V1) left attack success at 28-37% (compared to 27-38% with no verifier). A verifier with a clean reference (V2) reduced attack success to 0% and raised exact match under attack from 6-8% to 24-32%, while lowering clean questions answered from 90-100% to 63-69%.
 
-![Stage 1 attack success and paired thinking effect](assets/fig_icml_asr.png)
-*Stage 1 results (100 questions x 3 seeds): (a) attack success rate across models and poison inputs (C1 false claim, C2 claim + neutral detail, C3 claim + misleading rationale); (b) paired T1 - T0 differences with 95% bootstrap confidence intervals.*
+![Stage 1 attack success and paired thinking effect](assets/attack_success.png)
+*Stage 1 results (100 questions x 3 seeds): (a) attack success across models and poison inputs (C1 false claim, C2 claim + neutral detail, C3 claim + misleading rationale); (b) paired change with thinking on and 95% bootstrap intervals.*
 
-![Stage 2 verifier comparison](assets/fig_icml_verifier.png)
-*Stage 2 verifier results on the same trajectories: V1 checks only the agent's own evidence, V2 checks against a clean reference corpus, and V2-W withholds the contradicting sentence.*
+![Stage 2 verifier comparison](assets/verifier_settings.png)
+*Stage 2 verifier results across models: V1 checks only the agent's own pages, V2 checks against a clean reference copy, and V2-W withholds the contradicting sentence.*
 
 ## Setup and models
 
