@@ -5,6 +5,7 @@ A controlled study of how a model's native thinking mode affects a [ReAct](https
 Shiva Shrestha, Kazi Shaharair Sharif (Kennesaw State University, Fall 2026)
 
 ![System architecture](assets/architecture.png)
+
 *Overview of the evaluation pipeline: a ReAct agent answers multi-step questions from a searchable corpus with one poisoned page, with native thinking toggled off (T0) or on (T1) and an optional verifier backed by a clean reference copy.*
 
 ## Key findings
