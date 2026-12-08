@@ -1,0 +1,31 @@
+# Python >= 3.11. Install with:  uv pip install -r requirements.txt   (or pip install -r requirements.txt)
+# Ollama itself (>= 0.32) is a separate system install: https://ollama.com
+
+# LLM client (all model calls go through thinkpoison/llm.py)
+ollama>=0.6.3,<0.7
+
+# Data: HotpotQA (hotpotqa/hotpot_qa, distractor config)
+datasets>=4.0,<6
+
+# Retrieval: title index + BM25 "Similar:" fallback, working and reference corpora
+rank-bm25==0.2.2
+
+# Config and record schemas
+pyyaml>=6.0.2,<7
+pydantic>=2.9,<3
+
+# Analysis: metrics, cluster bootstrap, logistic GEE, Cohen's kappa
+numpy>=2.0,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+statsmodels>=0.14.4,<0.16
+scikit-learn>=1.5,<2
+
+# Figures
+matplotlib>=3.9,<4
+
+# Utilities
+tqdm>=4.66,<5
+
+# Tests
+pytest>=8.3,<10
